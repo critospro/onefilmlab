@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OneFilmLab</title>
+<meta name="description" content="OneFilmLab is an independent creative film studio telling stories through film for brands, people and places. Based in Nairobi, Kenya.">
+<link rel="canonical" href="https://onefilmlab.com/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#121212">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OneFilmLab">
+<meta property="og:title" content="OneFilmLab">
+<meta property="og:description" content="OneFilmLab is an independent creative film studio telling stories through film for brands, people and places">
+<meta property="og:url" content="https://onefilmlab.com/">
+<meta property="og:image" content="https://onefilmlab.com/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#121212;--foot:#1e1e1e;--card:#272727;--field:#303030;--ink:#f8efe9;--mute:#b5a59d;--line:#333;--r:8px;--gut:clamp(20px,3.4vw,120px);--gap:clamp(24px,3.4vw,120px);--brand:#f56d55;--glow:#ff8d78}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);font-size:clamp(16px,calc(10px + .4167vw),30px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 Inconsolata,ui-monospace,Menlo,monospace;overflow-x:clip;-webkit-font-smoothing:antialiased}
+/* film grain: 24 frames a second, moved by the graphics chip only, so it never redraws the page */
+body::before{content:"";position:fixed;top:-180px;left:-180px;width:calc(100vw + 360px);height:calc(100vh + 360px);height:calc(100lvh + 360px);background:url(m/grain.png) 0 0/400px;pointer-events:none;z-index:0;will-change:transform;backface-visibility:hidden;animation:grain 1s step-end infinite}
+@keyframes grain{0.00%{transform:translate3d(-118px,32px,0)}4.17%{transform:translate3d(75px,-91px,0)}8.33%{transform:translate3d(-124px,-136px,0)}12.50%{transform:translate3d(-160px,35px,0)}16.67%{transform:translate3d(111px,-22px,0)}20.83%{transform:translate3d(-140px,-57px,0)}25.00%{transform:translate3d(96px,104px,0)}29.17%{transform:translate3d(14px,-29px,0)}33.33%{transform:translate3d(-82px,-116px,0)}37.50%{transform:translate3d(-157px,158px,0)}41.67%{transform:translate3d(-37px,-31px,0)}45.83%{transform:translate3d(151px,20px,0)}50.00%{transform:translate3d(-126px,140px,0)}54.17%{transform:translate3d(2px,28px,0)}58.33%{transform:translate3d(89px,-43px,0)}62.50%{transform:translate3d(-79px,-44px,0)}66.67%{transform:translate3d(72px,-27px,0)}70.83%{transform:translate3d(-125px,110px,0)}75.00%{transform:translate3d(-17px,-167px,0)}79.17%{transform:translate3d(-21px,123px,0)}83.33%{transform:translate3d(-71px,41px,0)}87.50%{transform:translate3d(46px,136px,0)}91.67%{transform:translate3d(-23px,50px,0)}95.83%{transform:translate3d(61px,-88px,0)}}
+a{color:inherit;text-decoration:none}
+img,video{display:block;width:100%}
+h1,h2,h3,p{margin:0;font-weight:400}
+h1{font-size:clamp(30px,3.6vw,132px);line-height:1.25;text-wrap:balance}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--brand);outline-offset:4px;border-radius:4px}
+.w{width:calc(100% - 2*var(--gut));margin-inline:auto;position:relative;z-index:1}
+.rule{flex:none;width:48px;height:1px;background:var(--line)}
+::selection{background:var(--brand);color:var(--bg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:1.25rem;min-height:2.75rem;padding:0 1.25rem;border-radius:var(--r);background:var(--brand);color:var(--bg);font-size:0.9375rem;letter-spacing:.04em;text-transform:uppercase;transition:background .3s}
+.btn:hover{background:var(--glow)}
+.btn svg{transition:transform .3s}.btn:hover svg{transform:translateX(6px)}
+.big{min-height:3.5rem;padding:0 2rem}
+.mark{flex:none;padding-block:12px}.mark img{width:8.25rem;height:auto}
+.ic{flex:none;width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:1.2}
+[data-v]{display:none}[data-v].on{display:block}
+.rv{opacity:0;filter:blur(10px);transform:translateY(24px);transition:opacity .9s,filter .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;filter:none;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;filter:none;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:clamp(22px,2.8vw,80px)}
+header nav{display:flex;align-items:center;gap:2rem;text-transform:uppercase;font-size:1rem}
+header nav a:not(.btn),footer nav a{padding-block:10px;transition:opacity .3s}
+nav a:not(.btn){color:var(--brand)}
+nav a:not(.btn):hover{opacity:.55}
+#burger{display:none;width:44px;height:44px;place-items:center}
+#burger i,#burger i::after{display:block;width:26px;height:1px;background:var(--brand);content:"";transition:transform .3s}
+#burger i{transform:translateY(-4px)}#burger i::after{transform:translateY(8px)}
+#burger[aria-expanded=true] i{transform:rotate(45deg)}#burger[aria-expanded=true] i::after{transform:rotate(-90deg)}
+@media(max-width:760px){
+header.w{position:sticky;top:0;width:100%;padding:6px var(--gut);z-index:20;background:var(--bg);border-bottom:1px solid #2a2a2a}
+header .mark,#burger{position:relative;z-index:2}
+#burger{display:grid;margin-right:-9px}
+header nav{position:fixed;inset:0;height:100dvh;z-index:1;flex-direction:column;align-items:stretch;justify-content:center;gap:0;padding:96px 20px 40px;background:var(--bg);overflow-y:auto;font-size:1.75rem;visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s}
+header nav.open{visibility:visible;opacity:1}
+header nav a:not(.btn){padding-block:20px;border-bottom:1px solid var(--line)}
+header nav .rule{display:none}
+header nav .btn{margin-top:32px;min-height:60px;font-size:1.125rem}
+html.lock{overflow:hidden}
+}
+</style>
+<header class="w">
+  <a class="mark" href="#home" aria-label="OneFilmLab, home"><img src="m/logo.svg" alt="" width="757" height="97"></a>
+  <button id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i></button>
+  <nav id="nav" aria-label="Main">
+    <a href="#home">Home</a><a href="#work">Work</a>
+    <span class="rule"></span><a class="btn" href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<style>
+.hero{padding-top:min(5.8vw,9.5svh)}
+.hero h1{max-width:23em}
+.hero h1 span{display:inline-block;animation:focus 1.1s both;animation-delay:calc(var(--i)*55ms)}
+@keyframes focus{from{opacity:0;filter:blur(12px)}}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 32px;margin:min(7.5vw,11svh) 0 min(7vw,10svh)}
+.meta>*:not(.rule){display:flex;align-items:center;gap:10px}.meta svg{color:var(--brand)}
+#reel{border-radius:var(--r);overflow:hidden;aspect-ratio:16/9;max-height:calc(100svh - 2*var(--gut));width:100%;background:#000}
+#reel video{height:100%;object-fit:cover}
+#reel video{height:100%;object-fit:cover}
+@media(max-width:760px){
+.hero{padding-top:clamp(28px,7.8svh,84px)}
+.hero h1{font-size:clamp(22px,6.15vw,40px);line-height:1.2;max-width:none}
+.hero .meta{gap:clamp(8px,2svh,20px);flex-direction:column;align-items:flex-start;margin:clamp(28px,7.8svh,84px) 0}
+}
+</style>
+<div data-v="home" class="on">
+  <section class="w hero">
+    <div class="lede"><h1 id="lead">OneFilmLab is an independent creative film studio telling stories through film for brands, people and places</h1>
+    <div class="meta">
+      <span><svg class="ic" viewBox="0 0 20 20"><path d="M10 18.5s6-5.600 6-10.300a6 6 0 0 0-12 0c0 4.700 6 10.300 6 10.300z"/><circle cx="10" cy="8" r="2.200"/></svg>Nairobi, Kenya</span>
+      <span class="rule"></span>
+      <a href="mailto:hello@critospro.com"><svg class="ic" viewBox="0 0 20 20"><rect x="1.500" y="3.500" width="17" height="13" rx="3"/><path d="m4.500 7 5.500 4.500L15.500 7"/></svg>hello@critospro.com</a>
+    </div></div>
+    <div id="reel"><video data-auto src="m/reel.mp4" poster="m/reel.jpg" autoplay muted loop playsinline preload="auto" aria-label="Moments from OneFilmLab films"></video></div>
+  </section>
+
+  <style>
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);align-items:start}
+  .grid ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--gap)}
+  .grid>:nth-child(2){padding-top:var(--gap)}
+  .home-grid{margin-block:clamp(96px,14vw,400px)}
+  .card{display:block}
+  .pic{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:#1c1c1c}
+  .pic>*{position:absolute;inset:0;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+  .pic>.show{opacity:1}
+  .card h2{font-size:1.25rem;line-height:1.4;padding:12px 0}
+  .card p{font-size:1rem;color:var(--mute);border-top:1px solid var(--line);padding:7px 0}
+  .card p:last-child{border-bottom:1px solid var(--line)}
+  .card h2,.card p{transition:color .3s,border-color .3s}
+  .card:hover h2,.card:focus-visible h2{color:var(--brand)}.card:hover p{border-color:#8a4335}
+  @media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr);gap:48px}.grid ul{gap:48px}.grid>:nth-child(2){padding-top:0}}
+  </style>
+  <section class="w grid home-grid" aria-label="Selected work"><ul id="h0"></ul><ul id="h1"></ul></section>
+
+  <style>
+  .band{position:relative;border-radius:var(--r);overflow:hidden;display:grid;justify-items:center;padding:88px 24px 80px;background:#0a0a0a;isolation:isolate}
+  .band>video{position:absolute;inset:0;height:100%;object-fit:cover;z-index:-1;filter:brightness(.42)}
+  .kick{text-transform:uppercase;color:var(--brand);display:grid;justify-items:center;gap:20px}
+  .kick::after{content:"";width:1px;height:32px;background:var(--brand)}
+  .band .kick{color:var(--ink)}
+  .say{font-size:clamp(28px,3.2vw,112px);line-height:1.25;text-align:center;margin:clamp(64px,10vw,272px) 0 72px}
+  .soc{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px 40px;padding-block:clamp(96px,16vw,460px)}
+  .soc a{display:flex;align-items:center;gap:14px;padding-block:8px;transition:opacity .3s}.soc svg{color:var(--brand)}.soc a:hover{color:var(--brand)}
+  .si{width:1.625rem;height:1.625rem;flex:none;fill:none;stroke:currentColor;stroke-width:2}
+  </style>
+  <section class="w">
+    <div class="band rv">
+      <video data-auto src="m/aromatic-atelier-clip.mp4" poster="m/aromatic-atelier.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+      <span class="kick">Let's work</span>
+      <h2 class="say">Have a film in mind?</h2>
+      <a class="btn big" href="#contact">Contact <svg width="42" height="14" viewBox="0 0 42 14" fill="none" stroke="currentColor"><path d="M0 7h41M35 1l6 6-6 6"/></svg></a>
+    </div>
+    <div class="soc">
+      <a href="https://www.instagram.com/onefilmlab/"><svg class="si" viewBox="0 0 26 26"><rect x="2" y="2" width="22" height="22" rx="6"/><circle cx="13" cy="13" r="5"/><circle cx="19" cy="7" r=".6"/></svg>@onefilmlab</a>
+    </div>
+  </section>
+</div>
+
+<style>
+.work{padding-block:clamp(40px,5vw,144px) clamp(96px,14vw,400px)}
+.work>:first-child{padding-top:max(168px,11.7vw)}
+.work>:nth-child(2){padding-top:0}
+.work .intro{margin-bottom:max(112px,7.8vw);max-width:30em}
+.work .intro p{font-size:1.1875rem;color:#e3d3ca;margin-top:20px}
+@media(max-width:760px){.work{display:flex;flex-direction:column}.work>div{order:-1}.work>div,.work>ul{width:100%}.work>:first-child{padding-top:0}.work .intro{margin-bottom:48px}}
+</style>
+<div data-v="work">
+  <section class="w grid work">
+    <ul id="w0"></ul>
+    <div><div class="intro"><h1>Portfolio</h1><p>Short films for brands, makers and places.</p></div><ul id="w1"></ul></div>
+  </section>
+</div>
+
+<style>
+.pj{padding-block:clamp(40px,5vw,144px) clamp(96px,12vw,340px)}
+.pj .meta{margin:32px 0 64px}
+.pj .meta span{color:var(--mute)}
+#pv video{border-radius:var(--r);max-height:88svh}
+.next{display:flex;justify-content:space-between;gap:20px;margin-top:80px;padding-block:24px;border-block:1px solid var(--line)}
+.next a{font-size:1.25rem;transition:opacity .3s}.next a:hover{color:var(--brand)}
+@media(max-width:760px){.next a:first-child{flex:none}.next a{font-size:1.0625rem}.next a:last-child{text-align:right}}
+</style>
+<div data-v="project">
+  <section class="w pj">
+    <h1 id="pt"></h1>
+    <div class="meta" id="pm"></div>
+    <div id="pv"></div>
+    <div class="next"><a href="#work">All work</a><a id="pn"></a></div>
+  </section>
+</div>
+
+<style>
+.con{padding-top:clamp(40px,5vw,144px);display:grid;justify-items:center;text-align:center}
+.con h1{margin-top:20px}
+form{width:min(48rem,100%);margin-top:clamp(56px,8vw,224px);display:grid;grid-template-columns:1fr 1fr;gap:24px;text-align:left}
+label{display:grid;gap:4px;font-size:0.9375rem;color:#cfbfb6}
+label.f{grid-column:1/-1}
+input,textarea{width:100%;font:inherit;font-size:1.0625rem;color:#fff;background:var(--field);border:1px solid transparent;border-radius:var(--r);padding:14px 16px;min-height:56px}
+textarea{min-height:130px;resize:vertical}
+input:focus,textarea:focus{outline:0;border-color:var(--brand)}
+::placeholder{color:#a8988f}
+form .btn{justify-self:start}
+#out{grid-column:1/-1;background:var(--card);border-radius:var(--r);padding:28px}
+#out div{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+#out .alt{background:none;color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
+#out .alt:hover{background:var(--brand);color:var(--bg)}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;padding-block:clamp(88px,12vw,340px)}
+.info h2{font-size:1.25rem;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.info a,.info p{display:block;color:#cfbfb6;padding-block:4px}.info a:hover{color:var(--brand)}
+@media(max-width:760px){.info{grid-template-columns:1fr}form{grid-template-columns:1fr}}
+</style>
+<div data-v="contact">
+  <section class="w con">
+    <span class="kick">Contact</span>
+    <h1>Got a story in mind?</h1>
+    <form id="form">
+      <label>First name*<input id="first" autocomplete="given-name" required></label>
+      <label>Last name*<input id="last" autocomplete="family-name" required></label>
+      <label class="f">Email*<input id="email" type="email" autocomplete="email" required></label>
+      <label class="f">Message<textarea id="msg" placeholder="Your idea, dates and location"></textarea></label>
+      <button class="btn big">Continue</button>
+      <div id="out" role="status" hidden><p>Your message is ready. Choose how to send it to OneFilmLab.</p>
+        <div><a class="btn" id="viaW" href="https://wa.me/255653191560">WhatsApp</a><a class="btn alt" id="viaM" href="mailto:hello@critospro.com">Email</a><button class="btn alt" id="copy" type="button">Copy message</button></div></div>
+    </form>
+  </section>
+  <section class="w info">
+    <div><h2>Based in</h2><p>Nairobi, Kenya</p><p>Available worldwide</p></div>
+    <div><h2>Get in touch</h2><a href="mailto:hello@critospro.com">hello@critospro.com</a><a href="https://wa.me/255653191560">WhatsApp +255 653 191 560</a></div>
+    <div><h2>Instagram</h2><a href="https://www.instagram.com/onefilmlab/">@onefilmlab</a></div>
+  </section>
+</div>
+</main>
+
+<style>
+footer{position:relative;z-index:1;background:var(--foot);padding-block:clamp(56px,7vw,200px)}
+.fr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px}
+.fr>div{display:flex;flex-wrap:wrap;align-items:center;gap:16px 40px}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 36px;text-transform:uppercase}
+.fc{background:var(--card);border-radius:var(--r);padding:clamp(28px,5vw,128px) clamp(20px,6vw,160px);margin-top:clamp(48px,6vw,176px);color:#e3d3ca}
+.fc a{display:grid;place-items:center;width:44px;height:44px;color:var(--brand)}.fc a:hover{color:var(--glow)}
+.fc>div{gap:4px}
+</style>
+<footer><div class="w">
+  <div class="fr"><div><a class="mark" href="#home" aria-label="OneFilmLab, home"><img src="m/logo.svg" alt="" width="757" height="97"></a><span class="rule"></span><a href="mailto:hello@critospro.com">hello@critospro.com</a></div>
+    <nav aria-label="Footer"><a href="#home">Home</a><a href="#work">Work</a><a href="#contact">Contact</a></nav></div>
+  <div class="fr fc"><span>Copyright © 2026 OneFilmLab.</span><span>Nairobi, Kenya</span>
+    <div><a href="https://www.instagram.com/onefilmlab/" aria-label="Instagram"><svg class="si" viewBox="0 0 26 26"><rect x="2" y="2" width="22" height="22" rx="6"/><circle cx="13" cy="13" r="5"/></svg></a></div></div>
+</div></footer>
+
+<style>
+@media(max-width:760px){.hero .rule,.soc .rule,footer .rule{display:none}}
+</style>
+
+<script>
+{
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* To add a film: put id.mp4, id-clip.mp4 (short silent hover clip) and id.jpg (still) in m/, then add a line here.
+   hq is optional: a sharper AV1 copy named id-hq.mp4, used by browsers that support it. */
+const P=[
+ {id:'nyssa',t:'Nyssa Balloon Safaris',c:'Brand film',y:'2026',hq:'av01.0.12M.08'},
+ {id:'old-town',t:'Old Town',c:'Fashion film',y:'2026'},
+ {id:'aromatic-atelier',t:'Aromatic Atelier',c:'Brand film',y:'2026'},
+ {id:'uperfect',t:'Uperfect',c:'Brand film',y:'2026'},
+ {id:'sanaa',t:'Sanaa',c:'Brand film',y:'2026',hq:'av01.0.08M.08'},
+ {id:'just-fit-store',t:'Just Fit Store',c:'Brand film',y:'2026'}];
+const card=p=>`<li class="rv"><a class="card" href="#${p.id}"><div class="pic"><img class="show" src="m/${p.id}.jpg" alt="Still from ${p.t}"><video data-src="m/${p.id}-clip.mp4" muted loop playsinline preload="none"></video></div><h2>${p.t}</h2><p>${p.c}</p><p>${p.y}</p></a></li>`;
+const fill=(a,l)=>[0,1].forEach(n=>$(a+n).innerHTML=l.filter((_,i)=>i%2===n).map(card).join(''));
+fill('h',P.slice(0,4));fill('w',P);
+
+/* cards move on hover, or when centred on a touch screen */
+const start=c=>{if(still||c._t)return;const v=c.querySelector('video');if(!v.src)v.src=v.dataset.src;
+ c._t=1;v.play().then(()=>c._t&&v.classList.add('show')).catch(()=>{})};
+const stop=c=>{const v=c.querySelector('video');c._t=0;v.classList.remove('show');v.pause()};
+const touch=matchMedia('(hover:none)').matches;
+const mid=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?start(e.target):stop(e.target)),{rootMargin:'-40% 0px -40% 0px'});
+document.querySelectorAll('.card').forEach(c=>{if(touch)return mid.observe(c);c.onmouseenter=c.onfocus=()=>start(c);c.onmouseleave=c.onblur=()=>stop(c)});
+const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rv').forEach(e=>rio.observe(e));
+const vio=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&!still?e.target.play().catch(()=>{}):e.target.pause()));
+document.querySelectorAll('[data-auto]').forEach(v=>vio.observe(v));
+/* some browsers hold autoplay until the first tap or key: start then */
+const wake=()=>{if(!still)document.querySelectorAll('[data-auto]').forEach(v=>{if(v.paused&&v.offsetParent)v.play().catch(()=>{})})};
+for(const e of['pointerdown','keydown','touchend'])addEventListener(e,wake,{once:true,passive:true});
+$('lead').innerHTML=$('lead').textContent.split(' ').map((w,i)=>`<span style="--i:${i}">${w}</span>`).join(' ');
+
+/* phone menu */
+const menu=o=>{$('nav').classList.toggle('open',o);$('burger').setAttribute('aria-expanded',o);$('burger').setAttribute('aria-label',o?'Close menu':'Menu');document.documentElement.classList.toggle('lock',o)};
+
+/* pages */
+const route=first=>{const h=location.hash.slice(1)||'home',i=P.findIndex(p=>p.id===h),p=P[i],v=p?'project':['work','contact'].includes(h)?h:'home';
+ $('pv').innerHTML='';
+ if(p){$('pt').textContent=p.t;$('pm').innerHTML=`<span>${p.c}</span><i class="rule"></i><span>${p.y}</span>`;
+  $('pv').innerHTML=`<video poster="m/${p.id}.jpg" controls playsinline preload="metadata">${p.hq?`<source src="m/${p.id}-hq.mp4" type='video/mp4; codecs="${p.hq}"'>`:''}<source src="m/${p.id}.mp4" type="video/mp4"></video>`;
+  const n=P[(i+1)%P.length];$('pn').textContent='Next: '+n.t;$('pn').href='#'+n.id}
+ document.querySelectorAll('[data-v]').forEach(e=>e.classList.toggle('on',e.dataset.v===v));
+ document.title=p?p.t+' - OneFilmLab':v==='home'?'OneFilmLab':v[0].toUpperCase()+v.slice(1)+' - OneFilmLab';
+ menu(false);if(first!==1)scrollTo(0,0)};
+addEventListener('hashchange',route);route(1);
+$('burger').onclick=()=>menu(!$('nav').classList.contains('open'));
+$('nav').onclick=e=>{if(e.target.closest('a'))menu(false)};
+addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+matchMedia('(min-width:761px)').addEventListener('change',()=>menu(false));
+
+/* contact: hands the message to WhatsApp or email */
+let text='';
+$('form').onsubmit=e=>{e.preventDefault();const n=$('first').value.trim()+' '+$('last').value.trim();
+ text=`Hi OneFilmLab,\n\n${$('msg').value.trim()||'I would like to talk about a project.'}\n\n${n}\n${$('email').value}`;
+ $('viaW').href='https://wa.me/255653191560?text='+encodeURIComponent(text);
+ $('viaM').href='mailto:hello@critospro.com?subject='+encodeURIComponent('Project enquiry from '+n)+'&body='+encodeURIComponent(text);
+ $('out').hidden=false;$('copy').textContent='Copy message'};
+$('form').oninput=()=>$('out').hidden=true;
+$('copy').onclick=()=>navigator.clipboard.writeText(text).then(()=>$('copy').textContent='Copied').catch(()=>$('copy').textContent='Copy failed');
+}
+</script>
+</body>
+</html>
